@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Surprise 💗</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #ffe6ef;
+  font-family: sans-serif;
+  overflow: hidden;
+}
+
+.card {
+  width: 90%;
+  max-width: 400px;
+  min-height: 560px;
+  padding: 30px 20px;
+  border-radius: 25px;
+  background: #fff5f9;
+  box-shadow: 0 10px 35px #e9a4bd66;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+h1 {
+  color: #d94f87;
+  font-size: 27px;
+  line-height: 1.5;
+}
+
+.bear {
+  font-size: 85px;
+  margin: 20px;
+}
+
+.question {
+  color: #8d4665;
+  font-size: 19px;
+  font-weight: bold;
+  margin: 20px 0;
+}
+
+.buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  align-items: center;
+  min-height: 60px;
+  width: 100%;
+}
+
+button {
+  border: none;
+  padding: 14px 30px;
+  border-radius: 30px;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+#yes {
+  background: #ec5795;
+  color: white;
+}
+
+#no {
+  background: white;
+  color: #ec5795;
+  border: 1px solid #ec5795;
+}
+
+#result {
+  color: #d94f87;
+  font-size: 20px;
+  line-height: 1.8;
+  font-weight: bold;
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  animation: float 4s linear forwards;
+  pointer-events: none;
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-110vh);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <p style="color:#b77b94">
+    A Little Love Surprise 💌
+  </p>
+
+  <div class="bear" id="bear">
+    🐻‍❄️💕🐻
+  </div>
+
+  <h1 id="title">
+    မင်းကို မေးစရာလေးတစ်ခုရှိတယ်...
+  </h1>
+
+  <div class="question" id="question">
+    မင်းက ငါ့ချစ်သူ ဖြစ်ပေးမလား? 💗
+  </div>
+
+  <div class="buttons" id="buttons">
+    <button id="yes">Yes 💖</button>
+    <button id="no">No 🙈</button>
+  </div>
+
+  <p style="color:#bb8198;font-size:13px">
+    Choose honestly... ❤️
+  </p>
+
+  <div id="result"></div>
+
+</div>
+
+<script>
+
+const no = document.getElementById("no");
+const yes = document.getElementById("yes");
+
+function moveNo() {
+  no.style.transform =
+    "translate(" +
+    (Math.random() * 220 - 110) + "px," +
+    (Math.random() * 120 - 60) + "px)";
+}
+
+no.addEventListener("pointerenter", moveNo);
+
+no.addEventListener("click", moveNo);
+
+yes.addEventListener("click", function() {
+
+  document.getElementById("bear").innerHTML =
+    "🥰💗🐻";
+
+  document.getElementById("title").innerHTML =
+    "Yayyyy! အရမ်းပျော်တယ် 💞";
+
+  document.getElementById("question").innerHTML =
+    "မင်းကို တွေ့ခွင့်ရတာ ငါ့အတွက် ကံကောင်းခြင်းတစ်ခုပါ။ မင်းကို အမြဲချစ်နေမယ်နော်။ ❤️";
+
+  document.getElementById("buttons").style.display =
+    "none";
+
+  for(let i = 0; i < 35; i++) {
+
+    let heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    heart.innerHTML = ["💗","💖","💕","❤️"][i % 4];
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.animationDelay =
+      Math.random() * 2 + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+  }
+
+});
+
+</script>
+
+</body>
+</html>
